@@ -7,6 +7,8 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 RAW_DATA_DIR = PROJECT_ROOT / "data" / "raw"
 RAW_DATA_DIR.mkdir(parents=True, exist_ok=True)
 
+PROCESSED_DATA_DIR = PROJECT_ROOT / "data" / "processed"
+PROCESSED_DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 def download_asset(ticker, start_date, end_date):
     """
@@ -19,7 +21,9 @@ def download_asset(ticker, start_date, end_date):
         progress=False,
         auto_adjust=False,
     )
-
+    print(df.columns)
+    if isinstance(df.columns, pd.MultiIndex):
+        df.columns = df.columns.get_level_values(0)
     df.reset_index(inplace=True)
 
     return df
@@ -34,6 +38,11 @@ def save_asset(df, ticker):
 def load_asset(ticker):
     """Load a previously saved asset CSV."""
     filepath = RAW_DATA_DIR / f"{ticker}.csv"
+    return pd.read_csv(filepath, parse_dates=["Date"])
+
+def load_processed_asset(ticker):
+    """Load a previously saved asset CSV."""
+    filepath = PROCESSED_DATA_DIR / f"{ticker}.csv"
     return pd.read_csv(filepath, parse_dates=["Date"])
 
 
