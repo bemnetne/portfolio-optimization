@@ -97,3 +97,17 @@ PROCESSED_DATA_DIR.mkdir(parents=True, exist_ok=True)
 def save_processed_asset(df, ticker):
     filepath = PROCESSED_DATA_DIR / f"{ticker}_processed.csv"
     df.to_csv(filepath)
+
+from joblib import load
+
+MODEL_DIR = PROJECT_ROOT / "models"
+
+
+def load_scaler(filename="scaler.pkl"):
+    """
+    Load a previously saved scaler.
+    """
+
+    filepath = MODEL_DIR / filename
+
+    return load(filepath)
