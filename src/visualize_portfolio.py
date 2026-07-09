@@ -93,3 +93,32 @@ def plot_efficient_frontier(
     plt.grid(True)
 
     plt.show()
+
+def plot_backtest(strategy, benchmark):
+    """
+    Compare cumulative returns of the optimized strategy and benchmark.
+    """
+
+    plt.figure(figsize=(13, 6))
+
+    plt.plot(
+        strategy,
+        linewidth=2,
+        label="Optimized Portfolio",
+    )
+
+    plt.plot(
+        benchmark,
+        linewidth=2,
+        label="60/40 Benchmark",
+    )
+
+    plt.title("Backtesting: Optimized Portfolio vs Benchmark")
+    plt.xlabel("Date")
+    plt.ylabel("Cumulative Return")
+
+    plt.grid(True)
+    plt.legend()
+    plt.tight_layout()
+
+    plt.show()
